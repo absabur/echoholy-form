@@ -70,7 +70,7 @@ export default function FormPage() {
     <div className="rounded-lg flex items-center justify-center p-2 sm:p-4">
       <div className="w-full border-2 border-gray-100 rounded-xl p-5 shadow-sm bg-white">
         {/* Header - Compact for iframe */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex justify-between items-center mb-2">
           <h1 className="text-xl font-black text-black uppercase tracking-tight">
             অর্ডার করুন
           </h1>
@@ -127,46 +127,42 @@ export default function FormPage() {
               required
               value={formData.address}
               onChange={handleChange}
-              rows="4"
+              rows="3"
               className="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-green-400 outline-none transition-all font-medium text-black"
               placeholder="ঠিকানা..."
             />
           </div>
 
           {/* Quantity Controller */}
-          <div className="py-2">
-            <label className="block text-sm font-bold text-gray-800 mb-2 text-center">
-              পরিমাণ নির্ধারণ করুন (মিনিমাম ৬০ কেজি):
-            </label>
+          <div className="">
+            <div>
+              <label className="block text-sm font-bold text-gray-800 text-center">
+                পরিমাণ নির্ধারণ করুন (মিনিমাম ৬০ কেজি):
+              </label>
+              {/* Main Quantity Display */}
 
-            {/* Main Quantity Display */}
-            <div className="flex items-center justify-center bg-gray-100 rounded-lg p-3 mb-3 border-2 border-black/5">
-              <span className="text-3xl font-black text-black">
-                {formData.quantity}
-              </span>
-              <span className="ml-2 text-lg font-bold text-gray-500">কেজি</span>
-            </div>
-
-            {/* Adjustment Buttons */}
-            <div className="grid grid-cols-3 gap-2">
-              {[20, 100, 1000].map((val) => (
-                <div key={val} className="flex flex-col gap-1">
-                  <button
-                    type="button"
-                    onClick={() => adjustQuantity(val)}
-                    className="bg-black text-white py-2 rounded-md font-bold text-sm hover:bg-gray-800 active:scale-95 transition-all"
-                  >
-                    +{val}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => adjustQuantity(-val)}
-                    className="bg-gray-200 text-black py-2 rounded-md font-bold text-sm hover:bg-gray-300 active:scale-95 transition-all"
-                  >
-                    -{val}
-                  </button>
-                </div>
-              ))}
+              <div className="flex items-center justify-center bg-gray-100 rounded-lg p-3 mb-3 border-2 border-black/5">
+                <button
+                  type="button"
+                  onClick={() => adjustQuantity(-20)}
+                  className="bg-gray-200 border border-black/10 cursor-pointer text-black py-2 px-5 rounded-md font-bold text-sm hover:bg-gray-300 active:scale-95 transition-all"
+                >
+                  -{20}
+                </button>
+                <span className="text-3xl font-black text-black ml-5">
+                  {formData.quantity}
+                </span>
+                <span className="ml-2 text-lg font-bold text-gray-500 mr-5">
+                  কেজি
+                </span>
+                <button
+                  type="button"
+                  onClick={() => adjustQuantity(20)}
+                  className="bg-black cursor-pointer text-white py-2 px-5 rounded-md font-bold text-sm hover:bg-gray-800 active:scale-95 transition-all"
+                >
+                  +{20}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -194,7 +190,7 @@ export default function FormPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full cursor-pointer bg-yellow-300 border border-black/20 text-black py-4 rounded-xl hover:shadow-lg active:scale-[0.98] transition-all font-black text-lg hover:bg-yellow-400 shadow-black/10 disabled:opacity-50"
+            className="w-full cursor-pointer bg-green-400 border border-black/20 text-black py-4 rounded-xl hover:shadow-lg active:scale-[0.98] transition-all font-black text-lg hover:bg-green-500 shadow-black/10 disabled:opacity-50"
           >
             {submitting ? "প্রসেসিং..." : "অর্ডার কনফার্ম করুন"}
           </button>
