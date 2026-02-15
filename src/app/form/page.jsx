@@ -127,7 +127,7 @@ export default function FormPage() {
               required
               value={formData.address}
               onChange={handleChange}
-              rows="3"
+              rows="2"
               className="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-green-400 outline-none transition-all font-medium text-black"
               placeholder="ঠিকানা..."
             />
@@ -142,26 +142,34 @@ export default function FormPage() {
               {/* Main Quantity Display */}
 
               <div className="flex items-center justify-center bg-gray-100 rounded-lg p-3 mb-3 border-2 border-black/5">
-                <button
-                  type="button"
-                  onClick={() => adjustQuantity(-20)}
-                  className="bg-gray-200 border border-black/10 cursor-pointer text-black py-2 px-5 rounded-md font-bold text-sm hover:bg-gray-300 active:scale-95 transition-all"
-                >
-                  -{20}
-                </button>
-                <span className="text-3xl font-black text-black ml-5">
-                  {formData.quantity}
-                </span>
-                <span className="ml-2 text-lg font-bold text-gray-500 mr-5">
-                  কেজি
-                </span>
-                <button
-                  type="button"
-                  onClick={() => adjustQuantity(20)}
-                  className="bg-black cursor-pointer text-white py-2 px-5 rounded-md font-bold text-sm hover:bg-gray-800 active:scale-95 transition-all"
-                >
-                  +{20}
-                </button>
+                <div className="flex flex-col">
+                  <span className="text-black text-xs">পরিমাণ কমান</span>
+                  <button
+                    type="button"
+                    onClick={() => adjustQuantity(-20)}
+                    className="bg-gray-200 border border-black/10 cursor-pointer text-black py-2 px-5 rounded-md font-bold text-sm hover:bg-gray-300 active:scale-95 transition-all"
+                  >
+                    -{20}
+                  </button>
+                </div>
+                <div className="flex flex-col items-center mx-3">
+                  <span className="text-3xl font-black text-black">
+                    {formData.quantity}
+                  </span>
+                  <span className="text-lg font-bold text-gray-500">
+                    কেজি
+                  </span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-black text-xs">পরিমাণ বাড়ান</span>
+                  <button
+                    type="button"
+                    onClick={() => adjustQuantity(20)}
+                    className="bg-black cursor-pointer text-white py-2 px-5 rounded-md font-bold text-sm hover:bg-gray-800 active:scale-95 transition-all"
+                  >
+                    +{20}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
