@@ -67,7 +67,7 @@ export default function FormPage() {
   };
 
   return (
-    <div className="bg-white min-h-screen flex items-center justify-center p-2 sm:p-4">
+    <div className="bg-white flex items-center justify-center p-2 sm:p-4">
       <div className="w-full max-w-md border-2 border-gray-100 rounded-xl p-5 shadow-sm bg-white">
         {/* Header - Compact for iframe */}
         <div className="flex justify-between items-center mb-6">
